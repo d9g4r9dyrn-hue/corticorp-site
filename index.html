@@ -9,6 +9,11 @@
 <meta property="og:description" content="Coordinated organizations of specialized AI agents, directed by one engineer, running real products in public: four live web products, an open document format in build, and a line of VST3 audio plugins.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://corticorp.com/">
+<meta property="og:image" content="https://corticorp.com/img/home-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://corticorp.com/img/home-share.jpg">
 <meta name="theme-color" content="#101923">
 <link rel="canonical" href="https://corticorp.com/">
 <style>
@@ -67,11 +72,21 @@
   .hero { position: relative; padding: 104px 0 64px; border-top: none; overflow: hidden }
   .hero::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: linear-gradient(rgba(52,76,88,.28) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(52,76,88,.28) 1px, transparent 1px);
-    background-size: 56px 56px; background-position: center top;
-    -webkit-mask-image: radial-gradient(120% 90% at 70% 0%, #000 0%, transparent 72%);
-            mask-image: radial-gradient(120% 90% at 70% 0%, #000 0%, transparent 72%);
+    /* The night-laboratory photograph: a row of identical work places and one raised place under
+       the amber lamp, which is the organisation the headline describes. The first gradient keeps
+       the text column on plain navy; the second lets the picture sink into the page below. */
+    background:
+      linear-gradient(90deg, #101923 0%, rgba(16,25,35,.97) 34%, rgba(16,25,35,.62) 62%, rgba(16,25,35,.16) 100%),
+      linear-gradient(180deg, rgba(16,25,35,0) 72%, #101923 100%),
+      url(/img/hero-lab.jpg) right center / cover no-repeat;
+  }
+  /* On a narrow screen the text runs the full width, so the picture becomes a quiet texture behind it. */
+  @media (max-width: 860px) {
+    .hero::before {
+      background:
+        linear-gradient(180deg, rgba(16,25,35,.9) 0%, rgba(16,25,35,.84) 60%, #101923 100%),
+        url(/img/hero-lab.jpg) 72% center / cover no-repeat;
+    }
   }
   .hero .wrap { position: relative }
   .hero h1 { font-size: clamp(2.3rem, 6.4vw, 4.4rem); line-height: 1.04; letter-spacing: -.025em; margin-bottom: 24px }
