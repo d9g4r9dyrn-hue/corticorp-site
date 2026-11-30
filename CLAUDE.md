@@ -47,6 +47,14 @@ relative to the corticorp root via `pathFromCortiCorp`.
   generated `registry.json` — change the scanner or source metadata and re-scan.
 - Keep `dist/` out of commits (gitignored); build is reproducible from `src/`.
 
+## Brand: type, wordmark and tab icons
+Every page links `/css/brand.css` after its own inline `<style>`: Geist for text, Geist Mono for
+figures, Newsreader for `h1` and `h2`, and the organisation mark in front of the "CortiCorp"
+wordmark. The same three faces are used on Finance and News. The tab icons are `favicon.ico`,
+`favicon.svg` and `apple-touch-icon.png` at the root, built by `../brand-art/mark/build.cjs`.
+After adding a page, run `node scripts/brand-head.cjs` (safe to rerun; `--check` lists what would
+change). The two books are built in the books repository and are not touched by it.
+
 ## Sharing project pages
 Every `projects/<slug>/index.html` details page carries:
 - The social preview tags (canonical, `og:*`, `twitter:card summary_large_image`) pointing at
