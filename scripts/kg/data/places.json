@@ -1,0 +1,1008 @@
+{
+ "regions": [
+  {
+   "id": "permian-basin",
+   "name": "Permian Basin",
+   "type": "ENERGY",
+   "country": "United States",
+   "box": [
+    29.5,
+    33.5,
+    -104.5,
+    -100.5
+   ],
+   "words": [
+    "crude oil",
+    "natural gas"
+   ],
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F"
+   ]
+  },
+  {
+   "id": "eagle-ford",
+   "name": "Eagle Ford Shale",
+   "type": "ENERGY",
+   "country": "United States",
+   "box": [
+    27.5,
+    29.5,
+    -99.5,
+    -97
+   ],
+   "words": [
+    "crude oil",
+    "natural gas"
+   ],
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F"
+   ]
+  },
+  {
+   "id": "bakken",
+   "name": "Bakken Formation",
+   "type": "ENERGY",
+   "country": "United States",
+   "box": [
+    46.5,
+    49,
+    -105,
+    -101.5
+   ],
+   "words": [
+    "crude oil"
+   ],
+   "symbols": [
+    "CL=F",
+    "BZ=F"
+   ]
+  },
+  {
+   "id": "gulf-coast-petrochemical",
+   "name": "Gulf Coast Petrochemical Corridor",
+   "type": "ENERGY",
+   "country": "United States",
+   "box": [
+    28.5,
+    30.5,
+    -95.5,
+    -89.5
+   ],
+   "words": [
+    "crude oil",
+    "natural gas",
+    "refined products"
+   ],
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F",
+    "RB=F",
+    "HO=F"
+   ]
+  },
+  {
+   "id": "canadian-oil-sands",
+   "name": "Canadian Oil Sands (Alberta)",
+   "type": "ENERGY",
+   "country": "Canada",
+   "box": [
+    54,
+    58,
+    -114,
+    -110
+   ],
+   "words": [
+    "crude oil",
+    "bitumen"
+   ],
+   "symbols": [
+    "CL=F",
+    "BZ=F"
+   ]
+  },
+  {
+   "id": "persian-gulf",
+   "name": "Persian Gulf / Strait of Hormuz",
+   "type": "ENERGY",
+   "country": "Multiple (Iran, Saudi Arabia, UAE, Qatar)",
+   "box": [
+    24,
+    30.5,
+    48,
+    57
+   ],
+   "words": [
+    "crude oil",
+    "natural gas",
+    "LNG"
+   ],
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F"
+   ]
+  },
+  {
+   "id": "north-sea",
+   "name": "North Sea Oil Fields",
+   "type": "ENERGY",
+   "country": "United Kingdom / Norway",
+   "box": [
+    56,
+    62,
+    -2,
+    5
+   ],
+   "words": [
+    "crude oil",
+    "natural gas"
+   ],
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F"
+   ]
+  },
+  {
+   "id": "niger-delta",
+   "name": "Niger Delta",
+   "type": "ENERGY",
+   "country": "Nigeria",
+   "box": [
+    4,
+    6,
+    5,
+    8
+   ],
+   "words": [
+    "crude oil",
+    "natural gas"
+   ],
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F"
+   ]
+  },
+  {
+   "id": "west-siberian-basin",
+   "name": "West Siberian Basin",
+   "type": "ENERGY",
+   "country": "Russia",
+   "box": [
+    58,
+    66,
+    65,
+    80
+   ],
+   "words": [
+    "crude oil",
+    "natural gas"
+   ],
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F"
+   ]
+  },
+  {
+   "id": "nw-shelf-australia",
+   "name": "North West Shelf (Australia LNG)",
+   "type": "ENERGY",
+   "country": "Australia",
+   "box": [
+    -21.5,
+    -19,
+    115.5,
+    118
+   ],
+   "words": [
+    "natural gas",
+    "LNG"
+   ],
+   "symbols": [
+    "NG=F"
+   ]
+  },
+  {
+   "id": "pilbara",
+   "name": "Pilbara Iron Ore Region",
+   "type": "MINING",
+   "country": "Australia",
+   "box": [
+    -23.5,
+    -20,
+    117,
+    120
+   ],
+   "words": [
+    "iron ore"
+   ],
+   "symbols": []
+  },
+  {
+   "id": "atacama-copper",
+   "name": "Atacama Copper Belt",
+   "type": "MINING",
+   "country": "Chile",
+   "box": [
+    -26,
+    -20,
+    -70,
+    -68
+   ],
+   "words": [
+    "copper"
+   ],
+   "symbols": [
+    "HG=F"
+   ]
+  },
+  {
+   "id": "drc-copperbelt",
+   "name": "DRC Copperbelt (Katanga)",
+   "type": "MINING",
+   "country": "Democratic Republic of the Congo",
+   "box": [
+    -12,
+    -9.5,
+    25,
+    28
+   ],
+   "words": [
+    "copper",
+    "cobalt"
+   ],
+   "symbols": [
+    "HG=F"
+   ]
+  },
+  {
+   "id": "queensland-coal",
+   "name": "Queensland Coal Basins (Bowen/Galilee)",
+   "type": "MINING",
+   "country": "Australia",
+   "box": [
+    -25,
+    -20,
+    146,
+    150
+   ],
+   "words": [
+    "thermal coal",
+    "coking coal"
+   ],
+   "symbols": []
+  },
+  {
+   "id": "us-corn-belt",
+   "name": "US Corn Belt",
+   "type": "AGRICULTURE",
+   "country": "United States",
+   "box": [
+    38.5,
+    44,
+    -98,
+    -84
+   ],
+   "words": [
+    "corn",
+    "soybeans"
+   ],
+   "symbols": [
+    "ZC=F",
+    "ZS=F"
+   ]
+  },
+  {
+   "id": "us-wheat-belt",
+   "name": "US Great Plains Wheat Belt",
+   "type": "AGRICULTURE",
+   "country": "United States",
+   "box": [
+    33.5,
+    40,
+    -102,
+    -95
+   ],
+   "words": [
+    "wheat"
+   ],
+   "symbols": [
+    "ZW=F"
+   ]
+  },
+  {
+   "id": "california-central-valley",
+   "name": "California Central Valley",
+   "type": "AGRICULTURE",
+   "country": "United States",
+   "box": [
+    35,
+    40.5,
+    -122,
+    -119
+   ],
+   "words": [
+    "fruits",
+    "nuts",
+    "vegetables",
+    "dairy"
+   ],
+   "symbols": []
+  },
+  {
+   "id": "brazil-soybean-belt",
+   "name": "Brazil Soybean Belt (Mato Grosso)",
+   "type": "AGRICULTURE",
+   "country": "Brazil",
+   "box": [
+    -17,
+    -8,
+    -60,
+    -50
+   ],
+   "words": [
+    "soybeans",
+    "corn"
+   ],
+   "symbols": [
+    "ZS=F",
+    "ZC=F"
+   ]
+  },
+  {
+   "id": "argentina-pampas",
+   "name": "Argentina Pampas",
+   "type": "AGRICULTURE",
+   "country": "Argentina",
+   "box": [
+    -38,
+    -30,
+    -64,
+    -57
+   ],
+   "words": [
+    "soybeans",
+    "corn",
+    "wheat",
+    "beef"
+   ],
+   "symbols": [
+    "ZS=F",
+    "ZC=F",
+    "ZW=F",
+    "LE=F"
+   ]
+  },
+  {
+   "id": "ukraine-breadbasket",
+   "name": "Ukraine Wheat Belt",
+   "type": "AGRICULTURE",
+   "country": "Ukraine",
+   "box": [
+    46,
+    51,
+    24,
+    37
+   ],
+   "words": [
+    "wheat",
+    "corn",
+    "sunflower oil"
+   ],
+   "symbols": [
+    "ZW=F",
+    "ZC=F"
+   ]
+  },
+  {
+   "id": "india-punjab-wheat",
+   "name": "India Punjab/Haryana Wheat Belt",
+   "type": "AGRICULTURE",
+   "country": "India",
+   "box": [
+    28.5,
+    32.5,
+    74.5,
+    77.5
+   ],
+   "words": [
+    "wheat",
+    "rice"
+   ],
+   "symbols": [
+    "ZW=F"
+   ]
+  },
+  {
+   "id": "mekong-delta",
+   "name": "Mekong Delta Rice Belt",
+   "type": "AGRICULTURE",
+   "country": "Vietnam",
+   "box": [
+    9,
+    11,
+    104.5,
+    107
+   ],
+   "words": [
+    "rice"
+   ],
+   "symbols": []
+  },
+  {
+   "id": "pearl-river-delta",
+   "name": "Pearl River Delta",
+   "type": "MANUFACTURING",
+   "country": "China",
+   "box": [
+    22,
+    23.5,
+    112.5,
+    114.5
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "yangtze-river-delta",
+   "name": "Yangtze River Delta",
+   "type": "MANUFACTURING",
+   "country": "China",
+   "box": [
+    29.5,
+    32.5,
+    118.5,
+    122
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "taiwan-semiconductor",
+   "name": "Taiwan Semiconductor Corridor (Hsinchu)",
+   "type": "TECHNOLOGY",
+   "country": "Taiwan",
+   "box": [
+    24.5,
+    25.2,
+    120.8,
+    121.5
+   ],
+   "words": [
+    "semiconductors"
+   ],
+   "symbols": []
+  },
+  {
+   "id": "south-korea-semiconductor",
+   "name": "South Korea Semiconductor Belt (Gyeonggi)",
+   "type": "TECHNOLOGY",
+   "country": "South Korea",
+   "box": [
+    36.9,
+    37.9,
+    126.5,
+    127.5
+   ],
+   "words": [
+    "semiconductors"
+   ],
+   "symbols": []
+  },
+  {
+   "id": "germany-industrial-heartland",
+   "name": "Germany Industrial Heartland (Ruhr/Bavaria)",
+   "type": "MANUFACTURING",
+   "country": "Germany",
+   "box": [
+    47.5,
+    51.5,
+    6,
+    12.5
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "us-midwest-manufacturing",
+   "name": "US Midwest Manufacturing Belt",
+   "type": "MANUFACTURING",
+   "country": "United States",
+   "box": [
+    39,
+    45,
+    -87.5,
+    -80.5
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "vietnam-manufacturing",
+   "name": "Vietnam Manufacturing Corridor",
+   "type": "MANUFACTURING",
+   "country": "Vietnam",
+   "box": [
+    10.5,
+    21.5,
+    105.5,
+    107
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "mexico-bajio",
+   "name": "Mexico Bajio/Border Manufacturing Belt",
+   "type": "MANUFACTURING",
+   "country": "Mexico",
+   "box": [
+    19.5,
+    27.5,
+    -103.5,
+    -97
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "port-shanghai",
+   "name": "Port of Shanghai",
+   "type": "PORT",
+   "country": "China",
+   "box": [
+    30.6,
+    31.5,
+    121.5,
+    122.3
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "port-singapore",
+   "name": "Port of Singapore",
+   "type": "PORT",
+   "country": "Singapore",
+   "box": [
+    1.15,
+    1.35,
+    103.6,
+    104
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "port-la-long-beach",
+   "name": "Port of Los Angeles / Long Beach",
+   "type": "PORT",
+   "country": "United States",
+   "box": [
+    33.6,
+    33.8,
+    -118.3,
+    -118.1
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "port-rotterdam",
+   "name": "Port of Rotterdam",
+   "type": "PORT",
+   "country": "Netherlands",
+   "box": [
+    51.85,
+    52,
+    4,
+    4.5
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "suez-canal",
+   "name": "Suez Canal",
+   "type": "LOGISTICS",
+   "country": "Egypt",
+   "box": [
+    29.9,
+    31.3,
+    32.2,
+    32.6
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "panama-canal",
+   "name": "Panama Canal",
+   "type": "LOGISTICS",
+   "country": "Panama",
+   "box": [
+    8.9,
+    9.4,
+    -80,
+    -79.5
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "strait-of-malacca",
+   "name": "Strait of Malacca",
+   "type": "LOGISTICS",
+   "country": "Multiple (Indonesia, Malaysia, Singapore)",
+   "box": [
+    1,
+    6,
+    98,
+    103.5
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "silicon-valley",
+   "name": "Silicon Valley",
+   "type": "TECHNOLOGY",
+   "country": "United States",
+   "box": [
+    37.2,
+    37.7,
+    -122.3,
+    -121.8
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "shenzhen-tech",
+   "name": "Shenzhen Tech Corridor",
+   "type": "TECHNOLOGY",
+   "country": "China",
+   "box": [
+    22.4,
+    22.8,
+    113.8,
+    114.3
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "wall-street",
+   "name": "New York Financial District",
+   "type": "FINANCIAL",
+   "country": "United States",
+   "box": [
+    40.68,
+    40.78,
+    -74.02,
+    -73.95
+   ],
+   "words": [],
+   "symbols": []
+  },
+  {
+   "id": "city-of-london",
+   "name": "City of London",
+   "type": "FINANCIAL",
+   "country": "United Kingdom",
+   "box": [
+    51.49,
+    51.53,
+    -0.13,
+    -0.05
+   ],
+   "words": [],
+   "symbols": []
+  }
+ ],
+ "sites": [
+  {
+   "name": "Bab el-Mandeb Strait",
+   "lat": 12.58,
+   "lon": 43.33,
+   "symbols": [
+    "CL=F",
+    "BZ=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Balabac Strait",
+   "lat": 7.7,
+   "lon": 117,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Bering Strait",
+   "lat": 65.8,
+   "lon": -168.7,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Bohai Strait",
+   "lat": 38.2,
+   "lon": 121.2,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Bosporus Strait",
+   "lat": 41.12,
+   "lon": 29.05,
+   "symbols": [
+    "CL=F",
+    "ZW=F",
+    "ZC=F",
+    "ZS=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Cape of Good Hope",
+   "lat": -34.36,
+   "lon": 18.47,
+   "symbols": [
+    "CL=F",
+    "BZ=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Dover Strait",
+   "lat": 51,
+   "lon": 1.5,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Gibraltar Strait",
+   "lat": 35.97,
+   "lon": -5.6,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Kerch Strait",
+   "lat": 45.3,
+   "lon": 36.6,
+   "symbols": [
+    "ZW=F",
+    "ZC=F",
+    "ZS=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Korea Strait",
+   "lat": 34,
+   "lon": 129,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Lombok Strait",
+   "lat": -8.75,
+   "lon": 115.75,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Luzon Strait",
+   "lat": 20.5,
+   "lon": 121,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Magellan Strait",
+   "lat": -53.6,
+   "lon": -70.9,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Makassar Strait",
+   "lat": -2,
+   "lon": 118,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Malacca Strait",
+   "lat": 2.5,
+   "lon": 101,
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Mindoro Strait",
+   "lat": 12.5,
+   "lon": 120.5,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Mona Passage",
+   "lat": 18.2,
+   "lon": -67.9,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Ombai Strait",
+   "lat": -8.5,
+   "lon": 125,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Oresund Strait",
+   "lat": 55.75,
+   "lon": 12.7,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Panama Canal",
+   "lat": 9.08,
+   "lon": -79.68,
+   "symbols": [
+    "NG=F",
+    "ZS=F",
+    "ZC=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Strait of Hormuz",
+   "lat": 26.57,
+   "lon": 56.25,
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Suez Canal",
+   "lat": 30,
+   "lon": 32.55,
+   "symbols": [
+    "CL=F",
+    "BZ=F",
+    "NG=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Sunda Strait",
+   "lat": -6,
+   "lon": 105.9,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Taiwan Strait",
+   "lat": 24.5,
+   "lon": 119.5,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Torres Strait",
+   "lat": -10.5,
+   "lon": 142.2,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Tsugaru Strait",
+   "lat": 41.5,
+   "lon": 140.5,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Windward Passage",
+   "lat": 19.8,
+   "lon": -73.8,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Yucatan Channel",
+   "lat": 21.8,
+   "lon": -85.8,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Kaub (Rhine, km 546)",
+   "lat": 50.0854,
+   "lon": 7.765,
+   "symbols": [],
+   "kind": null
+  },
+  {
+   "name": "Ohio River at Cincinnati, OH",
+   "lat": 39.0956,
+   "lon": -84.5,
+   "symbols": [
+    "ZC=F",
+    "ZS=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Ohio River at Olmsted, IL",
+   "lat": 37.1786,
+   "lon": -89.0653,
+   "symbols": [
+    "ZC=F",
+    "ZS=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Missouri River at St. Charles, MO",
+   "lat": 38.7889,
+   "lon": -90.4775,
+   "symbols": [
+    "ZC=F",
+    "ZS=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Mississippi River at St. Louis, MO",
+   "lat": 38.629,
+   "lon": -90.1798,
+   "symbols": [
+    "ZC=F",
+    "ZS=F",
+    "ZW=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Mississippi River at Chester, IL",
+   "lat": 37.9,
+   "lon": -89.8358,
+   "symbols": [
+    "ZC=F",
+    "ZS=F"
+   ],
+   "kind": null
+  },
+  {
+   "name": "Mississippi River at Thebes, IL",
+   "lat": 37.2203,
+   "lon": -89.4632,
+   "symbols": [
+    "ZC=F",
+    "ZS=F",
+    "ZW=F"
+   ],
+   "kind": null
+  }
+ ]
+}

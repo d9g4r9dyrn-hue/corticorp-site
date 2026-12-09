@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The knowledge graph under Corticorp News and Finance</title>
+<meta name="description" content="Corticorp News and Corticorp Finance are built on one dynamic, spatiotemporal, event-driven knowledge graph with evidence-weighted relationships. What that means, how it works, and where you can see it in the live products.">
+<meta property="og:title" content="One graph under the news and the markets">
+<meta property="og:description" content="A dynamic, spatiotemporal, event-driven knowledge graph with evidence-weighted relationships: what it means, how it works, and where it shows in Corticorp News and Finance.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://corticorp.com/knowledge-graph">
+<meta property="og:image" content="https://corticorp.com/img/kg/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://corticorp.com/img/kg/share.jpg">
+<meta name="theme-color" content="#101923">
+<link rel="canonical" href="https://corticorp.com/knowledge-graph">
+<style>
+  /* ---- TOKENS: Midnight Laboratory, as on the home page. On this page amber marks an event,
+     teal a thing the event concerns, blue a news story. ---- */
+  :root {
+    --bg: #101923; --surface: #1c2c38; --surface2: #243744; --border: #30444f; --slate: #344c58;
+    --panel: #14202b; --ink: #0c141c;
+    --text: #e6edf1; --muted: #9db0ba; --dim: #7d929d; --accent: #49a6a3; --accent2: #8fd3ce; --amber: #d8a75b;
+    --green: #6fae6a; --blue: #6f9ede; --red: #d9796f; --maxw: 1120px;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html { scroll-behavior: smooth }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; font-size: 17px; overflow-x: hidden }
+  a { color: var(--accent2); text-decoration: none }
+  a:hover { text-decoration: underline }
+  a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; border-radius: 4px }
+  [id] { scroll-margin-top: 76px }
+  img { max-width: 100%; display: block }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px }
+  .skip { position: absolute; left: -9999px }
+  .skip:focus { left: 16px; top: 12px; z-index: 30; padding: 8px 14px; background: var(--surface2); border-radius: 6px }
+
+  /* ---- NAV ---- */
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(16,25,35,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border) }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; height: 56px }
+  .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.08rem; color: var(--text); letter-spacing: .03em }
+  .brand:hover { text-decoration: none }
+  .nav-links a { margin-left: 20px; color: var(--muted); font-size: .9rem; transition: color .15s }
+  .nav-links a:hover { color: var(--text); text-decoration: none }
+
+  /* ---- TYPE ---- */
+  section { padding: 84px 0; border-top: 1px solid #1b2a35 }
+  .eyebrow { font-family: var(--mono); text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; color: var(--accent); margin-bottom: 12px }
+  .eyebrow b { color: var(--dim); font-weight: 400; margin-right: 10px }
+  h2 { font-size: clamp(1.7rem, 3.4vw, 2.45rem); line-height: 1.14; letter-spacing: -.012em; margin-bottom: 16px; max-width: 800px }
+  h3 { font-size: 1.12rem; line-height: 1.3; margin-bottom: 6px }
+  .intro { color: var(--muted); max-width: 740px; margin-bottom: 14px }
+  .intro strong, p strong { color: var(--text); font-weight: 600 }
+  .intro + .fig, .intro + .split, .intro + .grid5, .intro + .kinds { margin-top: 34px }
+  .mono { font-family: var(--mono) }
+
+  /* ---- HERO ---- */
+  .hero { position: relative; padding: 112px 0 56px; border-top: none; overflow: hidden }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(90deg, #101923 0%, rgba(16,25,35,.96) 30%, rgba(16,25,35,.6) 58%, rgba(16,25,35,.12) 100%),
+      linear-gradient(180deg, rgba(16,25,35,0) 60%, #101923 100%),
+      url(/img/kg/hero.jpg) right 30% / cover no-repeat;
+  }
+  @media (max-width: 860px) {
+    .hero::before { background: linear-gradient(180deg, rgba(16,25,35,.86) 0%, rgba(16,25,35,.8) 55%, #101923 100%), url(/img/kg/hero.jpg) 78% center / cover no-repeat }
+  }
+  .hero .wrap { position: relative }
+  .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.5rem); line-height: 1.03; letter-spacing: -.025em; margin-bottom: 26px; max-width: 780px }
+  .formal { max-width: 720px; padding: 16px 0 16px 20px; border-left: 2px solid var(--accent); margin-bottom: 22px }
+  .formal .k { display: block; font-family: var(--mono); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px }
+  .formal p { font-family: "Newsreader", Georgia, serif; font-size: clamp(1.2rem, 2.3vw, 1.62rem); line-height: 1.38; color: var(--text) }
+  .formal a { color: var(--accent2); border-bottom: 1px solid rgba(143,211,206,.45); transition: color .15s, border-color .15s }
+  .formal a:hover { color: #fff; border-color: #fff; text-decoration: none }
+  .hero .lede { font-size: clamp(1.04rem, 1.5vw, 1.18rem); color: var(--muted); max-width: 660px; line-height: 1.6 }
+  .hero .lede b { color: var(--text); font-weight: 600 }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px }
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 8px; font-weight: 600; font-size: .95rem; border: 1px solid var(--slate); color: var(--text); background: rgba(16,25,35,.5); transition: background .15s, border-color .15s; cursor: pointer; font-family: inherit }
+  .btn:hover { background: var(--surface); text-decoration: none }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #06201f }
+  .btn.primary:hover { background: #5bb5b1; border-color: #5bb5b1 }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 64px; border: 1px solid var(--border); border-radius: 12px; background: rgba(20,32,43,.84); overflow: hidden; backdrop-filter: blur(4px) }
+  .stats div { padding: 18px 18px 16px; border-left: 1px solid var(--border) }
+  .stats div:first-child { border-left: none }
+  .stats .n { display: block; font-family: "Geist Mono", var(--mono); font-size: 1.72rem; font-weight: 500; line-height: 1.1; letter-spacing: -.02em }
+  .stats .l { display: block; margin-top: 7px; font-size: .8rem; line-height: 1.38; color: var(--muted) }
+  .stats .zero .n { color: var(--amber) }
+  .stats-note { margin-top: 10px; font-family: var(--mono); font-size: .68rem; letter-spacing: .04em; color: var(--dim) }
+  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr) } .stats div { border-top: 1px solid var(--border) } .stats div:nth-child(odd) { border-left: none } .stats div:nth-child(-n+2) { border-top: none } .stats div:last-child { grid-column: 1 / -1 } }
+
+  /* ---- THE FIVE TERMS ---- */
+  .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px }
+  .term { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s }
+  .term:hover, .term:target { border-color: var(--accent) }
+  .term svg { display: block; width: 100%; height: auto; background: var(--ink); border-bottom: 1px solid var(--border) }
+  .term .tb { padding: 16px 16px 18px }
+  .term .num { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; color: var(--accent) }
+  .term h3 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 1.32rem; margin: 2px 0 4px; letter-spacing: -.01em }
+  .term .say { color: var(--text); font-size: .92rem; font-weight: 600; line-height: 1.4; margin-bottom: 8px }
+  .term p { color: var(--muted); font-size: .86rem; line-height: 1.55 }
+  @media (max-width: 1040px) { .grid5 { grid-template-columns: repeat(3, 1fr) } }
+  @media (max-width: 700px) { .grid5 { grid-template-columns: 1fr 1fr } }
+  @media (max-width: 460px) { .grid5 { grid-template-columns: 1fr } }
+
+  /* ---- FIGURES ---- */
+  .fig { border: 1px solid var(--border); border-radius: 14px; background: var(--panel); overflow: hidden }
+  .fig-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 18px; border-bottom: 1px solid var(--border); background: #17242f }
+  .fig-head .t { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted) }
+  .fig-head .t b { color: var(--accent); font-weight: 500; margin-right: 10px }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .76rem; color: var(--muted); list-style: none }
+  .legend li { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap }
+  .legend i { flex: none; display: inline-block }
+  .lg-event { width: 9px; height: 9px; background: var(--amber); transform: rotate(45deg) }
+  .lg-thing { width: 10px; height: 10px; border-radius: 50%; background: var(--accent) }
+  .lg-story { width: 10px; height: 10px; border-radius: 2px; background: var(--blue) }
+  .lg-page { width: 12px; height: 9px; border: 1.5px solid #c9d6dc; border-radius: 2px }
+  .lg-line { width: 22px; height: 0; border-top: 4px solid var(--accent) }
+  .lg-thin { width: 22px; height: 0; border-top: 1.5px dashed var(--blue) }
+  .lg-box { width: 14px; height: 10px; border: 1.5px solid var(--accent); background: rgba(73,166,163,.18) }
+  .lg-site { width: 8px; height: 8px; border: 1.5px solid #dfe8ec; transform: rotate(45deg) }
+  .lg-q { width: 8px; height: 8px; border-radius: 50%; background: #6b808c }
+  .lg-qa { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 2px rgba(216,167,91,.3) }
+  .fig-body { position: relative; background-color: var(--ink);
+    background-image: linear-gradient(rgba(73,166,163,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(73,166,163,.055) 1px, transparent 1px);
+    background-size: 32px 32px }
+  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch }
+  .fig-foot { padding: 14px 18px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: .86rem; line-height: 1.55 }
+  .fig-foot b { color: var(--text); font-weight: 600 }
+  .swipe { display: none; padding: 8px 18px 0; font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; color: var(--dim) }
+  @media (max-width: 900px) { .swipe { display: block } }
+
+  /* controls shared by the figures */
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 14px 18px; border-top: 1px solid var(--border); background: #17242f }
+  .ctl label { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+  .ctl output { font-family: "Geist Mono", var(--mono); font-size: .95rem; color: var(--text); min-width: 150px }
+  .ctl input[type=range] { flex: 1 1 220px; min-width: 160px; accent-color: var(--accent); height: 28px; cursor: pointer }
+  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--slate); background: var(--surface); color: var(--text); font: inherit; font-size: .82rem; cursor: pointer; transition: border-color .15s, background .15s }
+  .pill:hover { border-color: var(--accent) }
+  .pill[aria-pressed=true] { background: rgba(73,166,163,.2); border-color: var(--accent); color: #fff }
+  .pill small { font-family: var(--mono); color: var(--muted); font-size: .72rem }
+
+  /* ---- SPECIMEN ---- */
+  #spec-svg { display: block; width: 100%; min-width: 920px; height: auto }
+  .spec-log { flex: 1 1 100%; color: var(--muted); font-size: .9rem; line-height: 1.5; min-height: 2.9em }
+  .spec-log b { color: var(--amber); font-weight: 600 }
+  .spec-detail { display: grid; grid-template-columns: 250px 1fr; gap: 0; border-top: 1px solid var(--border) }
+  .spec-detail .who { padding: 18px; border-right: 1px solid var(--border); background: #17242f }
+  .spec-detail .who .k { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent) }
+  .spec-detail .who h4 { font-size: 1.06rem; line-height: 1.3; margin: 4px 0 6px }
+  .spec-detail .who p { font-size: .84rem; color: var(--muted); line-height: 1.5 }
+  .spec-detail .what { padding: 16px 18px }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 5px 14px; font-size: .86rem }
+  .kv dt { font-family: var(--mono); font-size: .72rem; color: var(--dim); padding-top: 2px }
+  .kv dd { color: var(--text) }
+  .kv dd small { color: var(--muted); font-size: .8rem }
+  @media (max-width: 760px) { .spec-detail { grid-template-columns: 1fr } .spec-detail .who { border-right: none; border-bottom: 1px solid var(--border) } .kv { grid-template-columns: 112px 1fr } }
+  #spec-svg .node { cursor: pointer }
+  #spec-svg .node rect.card { fill: #17242f; stroke: #30444f; stroke-width: 1; transition: stroke .15s, fill .15s }
+  #spec-svg .node:hover rect.card, #spec-svg .node.sel rect.card { stroke: var(--accent2); fill: #1d2e3b }
+  #spec-svg .node text.t { fill: #e6edf1; font: 600 13px "Geist", -apple-system, "Segoe UI", sans-serif }
+  #spec-svg .node text.s { fill: #9db0ba; font: 400 10.5px "Geist Mono", ui-monospace, Consolas, monospace }
+  #spec-svg .edge { fill: none; cursor: pointer; transition: opacity .25s }
+  #spec-svg .edge-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: pointer }
+  #spec-svg .elabel rect { fill: #0c141c; stroke: #30444f }
+  #spec-svg .elabel text { fill: #c5d2d8; font: 500 10px "Geist Mono", ui-monospace, Consolas, monospace }
+  #spec-svg .lane { fill: #7d929d; font: 500 10.5px "Geist Mono", ui-monospace, Consolas, monospace; letter-spacing: .16em }
+  #spec-svg .future { opacity: .07; pointer-events: none }
+  #spec-svg .dim { opacity: .3 }
+  #spec-svg g, #spec-svg path { transition: opacity .3s }
+  #spec-svg .fresh rect.card { stroke: var(--amber) }
+
+  /* ---- SPLIT: text beside a plate ---- */
+  .split { display: grid; grid-template-columns: 1.08fr .92fr; gap: 44px; align-items: center }
+  .split.flip { grid-template-columns: .92fr 1.08fr }
+  .split.flip .plate { order: -1 }
+  .plate { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 26px 60px rgba(4,9,14,.55) }
+  .plate img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover }
+  .plate figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 18px 13px; font-size: .8rem; color: #c5d2d8; background: linear-gradient(180deg, rgba(12,20,28,0), rgba(12,20,28,.9)) }
+  @media (max-width: 880px) { .split, .split.flip { grid-template-columns: 1fr; gap: 28px } .split.flip .plate { order: 0 } }
+  .points { list-style: none; margin-top: 18px; display: grid; gap: 12px; max-width: 640px }
+  .points li { position: relative; padding-left: 24px; color: var(--muted); font-size: .96rem }
+  .points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; background: var(--amber); transform: rotate(45deg) }
+  .points li b { color: var(--text); font-weight: 600 }
+
+  /* ---- EVENT KINDS ---- */
+  .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px }
+  .kind { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: start; padding: 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px }
+  .kind img { width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--amber) }
+  .kind h4 { font-size: .95rem; line-height: 1.25 }
+  .kind .src { display: block; font-family: var(--mono); font-size: .66rem; letter-spacing: .04em; color: var(--accent2); margin: 3px 0 5px }
+  .kind p { color: var(--muted); font-size: .8rem; line-height: 1.45 }
+  .kind.story img { box-shadow: 0 0 0 1.5px var(--blue) }
+  @media (max-width: 980px) { .kinds { grid-template-columns: 1fr 1fr } }
+  @media (max-width: 520px) { .kinds { grid-template-columns: 1fr } }
+  .kinds-note { margin-top: 14px; color: var(--dim); font-size: .84rem; max-width: 760px }
+
+  /* the anatomy of one record */
+  .record { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 }
+  .record .card { padding: 22px 22px 20px; border-right: 1px solid var(--border) }
+  .record .card .tag { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--amber) }
+  .record .card h4 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 1.5rem; margin: 4px 0 14px }
+  .record table { width: 100%; border-collapse: collapse; font-size: .86rem }
+  .record th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: .72rem; color: var(--dim); padding: 7px 14px 7px 0; vertical-align: top; white-space: nowrap; border-top: 1px solid #22323d }
+  .record td { padding: 7px 0; border-top: 1px solid #22323d; font-family: "Geist Mono", var(--mono); font-size: .8rem; color: var(--text); word-break: break-word }
+  .record td.none { color: var(--dim) }
+  .record .notes { padding: 22px; display: grid; gap: 14px; align-content: start }
+  .record .notes div { padding-left: 14px; border-left: 2px solid var(--slate) }
+  .record .notes b { display: block; font-size: .9rem; color: var(--text) }
+  .record .notes span { color: var(--muted); font-size: .86rem; line-height: 1.5 }
+  @media (max-width: 800px) { .record { grid-template-columns: 1fr } .record .card { border-right: none; border-bottom: 1px solid var(--border) } }
+
+  /* ---- MAP ---- */
+  #map-svg { display: block; width: 100%; height: auto; touch-action: manipulation }
+  #map-svg .land { fill: #1b2a36; stroke: #34495a; stroke-width: .35; vector-effect: non-scaling-stroke }
+  #map-svg .grat { stroke: rgba(73,166,163,.13); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none }
+  #map-svg .region { fill: rgba(73,166,163,.13); stroke: #49a6a3; stroke-width: 1.1; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .15s }
+  #map-svg .region:hover, #map-svg .region.on { fill: rgba(73,166,163,.3); stroke: #8fd3ce }
+  #map-svg .radius { fill: rgba(223,232,236,.07); stroke: rgba(223,232,236,.55); stroke-width: .8; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; pointer-events: none }
+  #map-svg .site { fill: #101923; stroke: #dfe8ec; stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer }
+  #map-svg .site:hover { fill: #dfe8ec }
+  #map-svg .q { fill: #6b808c; opacity: .55 }
+  #map-svg .q.in { fill: #d8a75b; opacity: 1; stroke: rgba(216,167,91,.35); vector-effect: non-scaling-stroke; stroke-width: 5; cursor: pointer }
+  #map-svg .lab { fill: #e6edf1; font-family: "Geist", -apple-system, "Segoe UI", sans-serif; font-weight: 600; paint-order: stroke; stroke: #0c141c; stroke-width: 3px; stroke-linejoin: round; pointer-events: none }
+  #map-svg .lab.s { fill: #c5d2d8; font-weight: 400 }
+  #map-svg .lab.a { fill: #ecc98d }
+  .map-tip { position: absolute; z-index: 5; pointer-events: none; max-width: 270px; padding: 9px 12px; border-radius: 8px; background: rgba(12,20,28,.96); border: 1px solid var(--slate); font-size: .8rem; line-height: 1.45; color: var(--muted); box-shadow: 0 12px 28px rgba(0,0,0,.5); opacity: 0; transition: opacity .12s }
+  .map-tip b { display: block; color: var(--text); font-size: .86rem }
+  .map-tip.show { opacity: 1 }
+  .map-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--border); background: #17242f }
+  .map-chips .k { flex: 1 1 100%; font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim) }
+  .ledger { border-top: 1px solid var(--border); max-height: 318px; overflow-y: auto }
+  .ledger table { width: 100%; border-collapse: collapse; font-size: .84rem }
+  .ledger th { position: sticky; top: 0; background: #17242f; text-align: left; font-family: var(--mono); font-weight: 400; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding: 9px 12px; border-bottom: 1px solid var(--border) }
+  .ledger td { padding: 9px 12px; border-bottom: 1px solid #1f2e39; vertical-align: top; color: var(--muted) }
+  .ledger td:first-child, .ledger th:first-child { padding-left: 18px }
+  .ledger tr { cursor: pointer }
+  .ledger tbody tr:hover td { background: rgba(73,166,163,.08) }
+  .ledger .m { font-family: "Geist Mono", var(--mono); color: var(--amber); white-space: nowrap }
+  .ledger .d { font-family: "Geist Mono", var(--mono); white-space: nowrap; font-size: .78rem }
+  .ledger .p { color: var(--text) }
+  .ledger .w { font-family: "Geist Mono", var(--mono); white-space: nowrap; color: var(--accent2) }
+  @media (max-width: 640px) {
+    .ledger .hide-s { display: none }
+    .ledger table { font-size: .78rem }
+    .ledger th, .ledger td { padding: 8px 7px }
+    .ledger td:first-child, .ledger th:first-child { padding-left: 14px }
+    .ledger .d, .ledger .w { white-space: normal; font-size: .72rem }
+    .ledger .d span { white-space: nowrap }
+  }
+
+  /* ---- TIME ---- */
+  #time-svg { display: block; width: 100%; min-width: 720px; height: auto }
+  #time-svg text { font-family: "Geist Mono", ui-monospace, Consolas, monospace; fill: #9db0ba; font-size: 11px }
+  #time-svg .row { fill: #e6edf1; font-family: "Geist", -apple-system, "Segoe UI", sans-serif; font-size: 13px; font-weight: 600 }
+  #time-svg .rowsub { font-size: 10px; fill: #7d929d }
+  .time-say { flex: 1 1 100%; font-size: .95rem; line-height: 1.55; color: var(--muted); min-height: 4.6em }
+  .time-say b { color: var(--text); font-weight: 600 }
+  .time-say .st { display: inline-block; font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; margin-right: 8px; border: 1px solid var(--slate); color: var(--muted) }
+  .time-say .st.yes { border-color: #2c4f3a; background: #16281f; color: var(--green) }
+  .time-say .st.no { border-color: #5a3a36; background: #2a1b1a; color: var(--red) }
+  .shapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px }
+  .shape { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px }
+  .shape svg { display: block; width: 100%; height: 44px; margin-bottom: 10px }
+  .shape h4 { font-size: .95rem }
+  .shape p { color: var(--muted); font-size: .84rem; line-height: 1.5; margin-top: 3px }
+  @media (max-width: 760px) { .shapes { grid-template-columns: 1fr } }
+
+  /* ---- EVIDENCE BENCH ---- */
+  .formula { margin: 26px 0 0; padding: 18px 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); max-width: 740px }
+  .formula .f { font-family: "Newsreader", Georgia, serif; font-size: clamp(1.1rem, 2.2vw, 1.5rem); line-height: 1.4; color: var(--text) }
+  .formula .f i { color: var(--accent2); font-style: italic }
+  .formula p { margin-top: 8px; color: var(--muted); font-size: .88rem }
+  .bench { display: grid; grid-template-columns: 1.15fr .85fr }
+  .bench-left { border-right: 1px solid var(--border) }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--border); background: #17242f }
+  .presets .k { flex: 1 1 100%; font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim) }
+  .grp { padding: 12px 18px 10px; border-bottom: 1px solid #1f2e39 }
+  .grp:last-child { border-bottom: none }
+  .grp-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px }
+  .grp-h b { font-family: var(--mono); font-weight: 500; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent) }
+  .grp-h span { font-size: .76rem; color: var(--dim); text-align: right }
+  .ev { display: grid; grid-template-columns: 22px minmax(0, 1fr) 92px 40px 74px; gap: 10px; align-items: center; padding: 5px 0; font-size: .86rem; color: var(--muted) }
+  .ev input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer }
+  .ev label { cursor: pointer; line-height: 1.3 }
+  .ev label code { display: block; font-family: "Geist Mono", var(--mono); font-size: .68rem; color: var(--dim) }
+  .ev .bar { position: relative; height: 8px; border-radius: 4px; background: #22323d }
+  .ev .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #46606f; transition: background .2s }
+  .ev .bar::after { content: ""; position: absolute; left: 30%; top: -3px; bottom: -3px; border-left: 1px dashed var(--red); opacity: .7 }
+  .ev .s { font-family: "Geist Mono", var(--mono); font-size: .8rem; text-align: right; color: var(--muted) }
+  .ev.on label, .ev.on .s { color: var(--text) }
+  .ev.on .bar i { background: var(--accent) }
+  .ev.wd label { text-decoration: line-through; color: var(--dim) }
+  .ev.wd .bar i { background: #5a3a36 }
+  .ev button { font: inherit; font-size: .7rem; padding: 3px 0; border-radius: 6px; border: 1px solid var(--slate); background: transparent; color: var(--muted); cursor: pointer; visibility: hidden }
+  .ev.on button, .ev.wd button { visibility: visible }
+  .ev button:hover { border-color: var(--red); color: var(--text) }
+  .ev .stepper { grid-column: 3 / 6; display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-family: "Geist Mono", var(--mono); color: var(--text) }
+  .ev .stepper button { visibility: visible; width: 28px; height: 28px; font-size: 1rem; padding: 0 }
+  .ev .stepper button:hover { border-color: var(--accent) }
+  .bench-right { padding: 20px 20px 22px; display: flex; position: sticky; top: 57px; align-self: start; min-height: 100%; flex-direction: column; gap: 16px; background-color: var(--ink);
+    background-image: linear-gradient(rgba(73,166,163,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(73,166,163,.055) 1px, transparent 1px); background-size: 32px 32px }
+  .bench-right .k { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim) }
+  #bench-thread { display: block; width: 100%; height: auto }
+  .weight { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap }
+  .weight .n { font-family: "Geist Mono", var(--mono); font-size: 3.3rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; color: var(--text) }
+  .weight .st { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--slate); color: var(--muted) }
+  .weight .st.yes { border-color: #2c4f3a; background: #16281f; color: var(--green) }
+  .weight .st.no { border-color: #5a3a36; background: #2a1b1a; color: var(--red) }
+  .groups { display: grid; gap: 7px }
+  .groups .g { display: grid; grid-template-columns: 112px 1fr 38px; gap: 10px; align-items: center; font-size: .78rem; color: var(--muted) }
+  .groups .g span:first-child { font-family: var(--mono); font-size: .68rem; letter-spacing: .04em }
+  .groups .g .bar { position: relative; height: 10px; border-radius: 5px; background: #1f2e39 }
+  .groups .g .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--accent); transition: width .25s }
+  .groups .g b { font-family: "Geist Mono", var(--mono); font-weight: 400; text-align: right; color: var(--text) }
+  .groups .g.off { opacity: .4 }
+  .working { font-family: "Geist Mono", var(--mono); font-size: .82rem; line-height: 1.6; color: var(--accent2); padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: rgba(16,25,35,.8); word-break: break-word }
+  .bench-say { font-size: .88rem; line-height: 1.55; color: var(--muted) }
+  .bench-say b { color: var(--text); font-weight: 600 }
+  @media (max-width: 900px) { .bench { grid-template-columns: 1fr } .bench-left { border-right: none; border-bottom: 1px solid var(--border) } .bench-right { position: static; order: -1; border-bottom: 1px solid var(--border) } }
+  @media (max-width: 520px) { .ev { grid-template-columns: 22px minmax(0, 1fr) 40px 70px } .ev .bar { display: none } .ev .stepper { grid-column: 3 / 5 } }
+  .laws { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px }
+  .law { border-top: 2px solid var(--slate); padding-top: 14px }
+  .law h4 { font-size: .98rem; margin-bottom: 5px }
+  .law p { color: var(--muted); font-size: .88rem; line-height: 1.55 }
+  @media (max-width: 900px) { .laws { grid-template-columns: 1fr 1fr } }
+  @media (max-width: 520px) { .laws { grid-template-columns: 1fr } }
+
+  /* ---- PIPELINE ---- */
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; padding: 22px 18px }
+  .stage { position: relative; padding: 0 14px }
+  .stage + .stage::before { content: ""; position: absolute; left: -7px; top: 16px; width: 14px; height: 14px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg) }
+  .stage .no { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; color: var(--accent) }
+  .stage h4 { font-size: 1.02rem; margin: 2px 0 8px }
+  .stage p { color: var(--muted); font-size: .84rem; line-height: 1.5; margin-bottom: 10px }
+  .stage ul { list-style: none; display: flex; flex-wrap: wrap; gap: 5px }
+  .stage li { font-size: .72rem; line-height: 1.3; padding: 3px 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: #c5d2d8 }
+  .stage li.code { font-family: "Geist Mono", var(--mono); font-size: .68rem; color: var(--accent2) }
+  @media (max-width: 1000px) { .pipe { grid-template-columns: 1fr; gap: 26px } .stage + .stage::before { left: 18px; top: -20px; transform: rotate(135deg) } }
+  .stages { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 30px; border-top: 1px solid var(--slate) }
+  .stages div { position: relative; padding: 18px 16px 0 0 }
+  .stages div::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; background: var(--amber); transform: rotate(45deg) }
+  .stages time { font-family: "Geist Mono", var(--mono); font-size: .76rem; color: var(--amber) }
+  .stages b { display: block; font-size: .95rem; margin: 2px 0 3px }
+  .stages span { color: var(--muted); font-size: .84rem; line-height: 1.5; display: block }
+  @media (max-width: 900px) { .stages { grid-template-columns: 1fr; border-top: none; border-left: 1px solid var(--slate); margin-left: 4px } .stages div { padding: 0 0 20px 20px } .stages div::before { left: -5px; top: 7px } }
+
+  /* ---- IN USE: framed windows ---- */
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 36px; align-items: start }
+  .shots .col { display: grid; gap: 22px }
+  .shot { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column }
+  .win { border-bottom: 1px solid var(--border); background: #000 }
+  .win .bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: #22323f; border-bottom: 1px solid #3a4f5c }
+  .win .bar i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #e0605e }
+  .win .bar i:nth-child(2) { background: #e0b24e } .win .bar i:nth-child(3) { background: #5fb85f }
+  .win .bar span { margin-left: 8px; font-family: var(--mono); font-size: .66rem; color: #9db0ba; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .win img { width: 100%; height: auto }
+  .shot .cap { padding: 18px 20px 20px }
+  .shot .cap .k { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent) }
+  .shot .cap h3 { margin: 4px 0 6px }
+  .shot .cap p { color: var(--muted); font-size: .9rem; line-height: 1.55 }
+  .shot .cap .path { margin-top: 10px; font-family: "Geist Mono", var(--mono); font-size: .74rem; color: var(--dim); line-height: 1.6 }
+  .shot .cap .path b { color: var(--amber); font-weight: 400 } .shot .cap .path u { color: var(--accent2); text-decoration: none }
+  .shot .cap a.go { display: inline-block; margin-top: 12px; font-size: .88rem; font-weight: 600 }
+  @media (max-width: 860px) { .shots { grid-template-columns: 1fr } }
+  .also { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px 20px 6px }
+  .also .k { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent) }
+  .also div { border-top: 1px solid var(--border); padding: 13px 0 14px; margin-top: 12px }
+  .also div + div { margin-top: 0 }
+  .also b { font-size: .95rem } .also p { color: var(--muted); font-size: .88rem; line-height: 1.5; margin-top: 3px }
+
+  /* ---- REFUSALS ---- */
+  .refuse { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px }
+  .nope { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px }
+  .nope .x { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--red); color: var(--red); font-family: var(--mono); font-size: .8rem; margin-bottom: 12px }
+  .nope h3 { font-size: 1.02rem }
+  .nope p { color: var(--muted); font-size: .88rem; line-height: 1.55; margin-top: 4px }
+  @media (max-width: 900px) { .refuse { grid-template-columns: 1fr 1fr } }
+  @media (max-width: 560px) { .refuse { grid-template-columns: 1fr } }
+
+  /* ---- CLOSING ---- */
+  .closing { position: relative; overflow: hidden; padding: 110px 0 }
+  .closing::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, #101923 0%, rgba(16,25,35,.95) 34%, rgba(16,25,35,.5) 70%, rgba(16,25,35,.25) 100%), linear-gradient(180deg, #101923 0%, rgba(16,25,35,0) 22%, rgba(16,25,35,0) 78%, #101923 100%), url(/img/kg/web.jpg) right center / cover no-repeat }
+  @media (max-width: 860px) { .closing::before { background: linear-gradient(180deg, #101923 0%, rgba(16,25,35,.82) 30%, rgba(16,25,35,.82) 70%, #101923 100%), url(/img/kg/web.jpg) 70% center / cover no-repeat } }
+  .closing .wrap { position: relative }
+  .closing p { color: var(--muted); max-width: 600px }
+
+  footer { padding: 32px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .82rem }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px }
+  footer a { color: var(--muted) } footer a:hover { color: var(--text) }
+
+  @media (max-width: 700px) { section { padding: 60px 0 } .hero { padding: 72px 0 44px } .stats { margin-top: 44px } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important; animation: none !important } }
+</style>
+<!-- brand:start (written by scripts/brand-head.cjs) -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<link rel="stylesheet" href="/css/brand.css">
+<!-- brand:end -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="CortiCorp, home"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 11v7M16 17H7.5v4M16 17h8.5v4" fill="none" stroke="#4d6b7b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9" r="4.6" fill="#d8a75b"/><circle cx="7.5" cy="23.2" r="3.7" fill="#49a6a3"/><circle cx="16" cy="23.2" r="3.7" fill="#49a6a3"/><circle cx="24.5" cy="23.2" r="3.7" fill="#49a6a3"/></svg>CortiCorp</a>
+    <div class="nav-links">
+      <a href="#idea">The idea</a>
+      <a href="#specimen">A week of it</a>
+      <a href="#events">Events</a>
+      <a href="#place">Place</a>
+      <a href="#time">Time</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#in-use">In the products</a>
+      <a href="/">Home</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">The data layer under Corticorp News and Corticorp Finance</p>
+    <h1>One graph under the news and the markets.</h1>
+    <div class="formal">
+      <span class="k">In formal terms</span>
+      <p>A <a href="#t-dynamic">dynamic</a>, <a href="#t-spacetime">spatiotemporal</a>, <a href="#t-event">event-driven</a> <a href="#t-graph">knowledge graph</a> with <a href="#t-evidence">evidence-weighted relationships</a>.</p>
+    </div>
+    <p class="lede"><b>In plain terms:</b> one record of what happened, where and when, tied to the companies, places and commodities it concerns. Every tie keeps the reasons we hold it, and a weight computed from those reasons.</p>
+    <div class="cta">
+      <a class="btn primary" href="#specimen">See a real week of it</a>
+      <a class="btn" href="#evidence">How a link earns its weight</a>
+    </div>
+    <div data-share></div>
+
+    <div class="stats" aria-label="The graph in figures">
+      <div><span class="n">300,000</span><span class="l">events indexed, approximately, from eight public feeds</span></div>
+      <div><span class="n">8</span><span class="l">kinds of event, from a trading halt to an earthquake</span></div>
+      <div><span class="n">3</span><span class="l">dates on every event: happened, made public, first seen</span></div>
+      <div><span class="n">13</span><span class="l">kinds of evidence in five independent groups</span></div>
+      <div class="zero"><span class="n">0</span><span class="l">weights set by a language model's own confidence</span></div>
+    </div>
+    <p class="stats-note">As of December 2026. The graph went live in four stages between 1 and 6 December 2026.</p>
+  </div>
+</section>
+
+<!-- ============ THE IDEA ============ -->
+<section id="idea">
+  <div class="wrap">
+    <p class="eyebrow"><b>01</b>The idea</p>
+    <h2>What the name means, one term at a time</h2>
+    <p class="intro">The formal name is a mouthful because each word does a job. Taken one at a time, each is a plain commitment about how the data is kept.</p>
+
+    <div class="grid5">
+      <article class="term" id="t-graph">
+        <svg viewBox="0 0 220 120" role="img" aria-label="Five things joined by links">
+          <g stroke="#49a6a3" stroke-width="1.6" fill="none"><path d="M46 84L92 40M92 40L150 58M150 58L182 28M92 40L110 94M110 94L150 58M46 84L110 94"/></g>
+          <g fill="#49a6a3"><circle cx="46" cy="84" r="7"/><circle cx="92" cy="40" r="9"/><circle cx="150" cy="58" r="8"/><circle cx="182" cy="28" r="6"/><circle cx="110" cy="94" r="7"/></g>
+          <g fill="#0c141c"><circle cx="92" cy="40" r="3.4"/><circle cx="150" cy="58" r="3"/></g>
+        </svg>
+        <div class="tb"><span class="num">TERM 1</span><h3>Knowledge graph</h3>
+          <p class="say">Things, and the links between them.</p>
+          <p>Companies, tradable instruments, places, commodities and news stories are the things. Questions are answered by following links from one to the next, not by searching text.</p></div>
+      </article>
+      <article class="term" id="t-event">
+        <svg viewBox="0 0 220 120" role="img" aria-label="One event at the centre, linked to the things it concerns">
+          <g stroke="#49a6a3" stroke-width="1.6" fill="none"><path d="M110 60L44 32M110 60L48 92M110 60L176 30M110 60L178 90"/></g>
+          <g fill="#49a6a3"><circle cx="44" cy="32" r="7"/><circle cx="48" cy="92" r="7"/><circle cx="176" cy="30" r="7"/></g>
+          <rect x="170" y="82" width="16" height="16" rx="3" fill="#6f9ede"/>
+          <rect x="97" y="47" width="26" height="26" fill="#d8a75b" transform="rotate(45 110 60)"/>
+          <rect x="104" y="54" width="12" height="12" fill="#0c141c" transform="rotate(45 110 60)"/>
+        </svg>
+        <div class="tb"><span class="num">TERM 2</span><h3>Event-driven</h3>
+          <p class="say">The event is the unit.</p>
+          <p>Nothing enters as a loose fact. It enters as something that happened: a trading halt, a filing, a storm. Companies and places are what events attach to.</p></div>
+      </article>
+      <article class="term" id="t-spacetime">
+        <svg viewBox="0 0 220 120" role="img" aria-label="A point inside a region on a map, above a timeline with three dates">
+          <g stroke="rgba(73,166,163,.25)" stroke-width="1"><path d="M20 22H200M20 46H200M20 70H200M50 14V78M100 14V78M150 14V78"/></g>
+          <rect x="64" y="24" width="72" height="40" fill="rgba(73,166,163,.16)" stroke="#49a6a3" stroke-width="1.4"/>
+          <circle cx="160" cy="44" r="20" fill="rgba(223,232,236,.06)" stroke="#dfe8ec" stroke-width="1" stroke-dasharray="3 3"/>
+          <rect x="156" y="40" width="8" height="8" fill="#101923" stroke="#dfe8ec" stroke-width="1.3" transform="rotate(45 160 44)"/>
+          <circle cx="104" cy="46" r="5" fill="#d8a75b"/><circle cx="104" cy="46" r="9" fill="none" stroke="rgba(216,167,91,.4)" stroke-width="2"/>
+          <path d="M20 100H200" stroke="#7d929d" stroke-width="1.4"/>
+          <g fill="#d8a75b"><circle cx="58" cy="100" r="4.5"/></g><circle cx="118" cy="100" r="4.5" fill="#8fd3ce"/><circle cx="134" cy="100" r="4.5" fill="#dfe8ec"/>
+        </svg>
+        <div class="tb"><span class="num">TERM 3</span><h3>Spatiotemporal</h3>
+          <p class="say">Every event has a where and a when.</p>
+          <p>Physical events carry coordinates and are placed by geometry. Every event carries three dates, so the graph can be read as it stood on any past day.</p></div>
+      </article>
+      <article class="term" id="t-dynamic">
+        <svg viewBox="0 0 220 120" role="img" aria-label="A graph gaining a new node while an old link is withdrawn">
+          <g stroke="#49a6a3" stroke-width="1.6" fill="none"><path d="M40 78L88 42M88 42L138 70"/></g>
+          <path d="M138 70L186 40" stroke="#d8a75b" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+          <path d="M40 78L104 100" stroke="#5a6b75" stroke-width="1.4" stroke-dasharray="2 4" fill="none"/>
+          <g fill="#49a6a3"><circle cx="40" cy="78" r="7"/><circle cx="88" cy="42" r="8"/><circle cx="138" cy="70" r="8"/></g>
+          <circle cx="104" cy="100" r="6" fill="#0c141c" stroke="#5a6b75" stroke-width="1.4"/><path d="M68 85l8 8M76 85l-8 8" stroke="#d9796f" stroke-width="1.6"/>
+          <rect x="177" y="31" width="18" height="18" fill="#d8a75b" transform="rotate(45 186 40)"/>
+          <circle cx="186" cy="40" r="17" fill="none" stroke="rgba(216,167,91,.35)" stroke-width="1.5"/>
+        </svg>
+        <div class="tb"><span class="num">TERM 4</span><h3>Dynamic</h3>
+          <p class="say">It changes as the world does.</p>
+          <p>Feeds add events through the day. Storms and alerts open and close. Evidence can be withdrawn, and the links that leaned on it weaken in the same step.</p></div>
+      </article>
+      <article class="term" id="t-evidence">
+        <svg viewBox="0 0 220 120" role="img" aria-label="Three links of different thickness, each as strong as its evidence">
+          <g stroke="#49a6a3" fill="none" stroke-linecap="round"><path d="M44 30H176" stroke-width="7"/><path d="M44 62H176" stroke-width="3.6"/><path d="M44 94H176" stroke-width="1.4" stroke-dasharray="5 4" stroke="#5f7d86"/></g>
+          <g fill="#d8a75b"><rect x="37" y="23" width="14" height="14" transform="rotate(45 44 30)"/><rect x="37" y="55" width="14" height="14" transform="rotate(45 44 62)"/><rect x="37" y="87" width="14" height="14" transform="rotate(45 44 94)"/></g>
+          <g fill="#49a6a3"><circle cx="176" cy="30" r="7"/><circle cx="176" cy="62" r="7"/><circle cx="176" cy="94" r="7"/></g>
+          <g font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#c5d2d8" text-anchor="middle"><text x="110" y="21">1.00</text><text x="110" y="54">0.60</text><text x="110" y="87">0.15</text></g>
+        </svg>
+        <div class="tb"><span class="num">TERM 5</span><h3>Evidence-weighted</h3>
+          <p class="say">A link is as strong as the reasons for it.</p>
+          <p>Each link keeps its evidence as separate rows. Its weight is computed from them by one fixed rule, so any link can be opened and checked.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECIMEN ============ -->
+<section id="specimen">
+  <div class="wrap">
+    <p class="eyebrow"><b>02</b>A specimen</p>
+    <h2>One real week, as the graph holds it</h2>
+    <p class="intro">Everything in this figure is real. It was read from the live products on 8 December 2026: three SEC filings, two earthquakes in northern Chile, three news stories, and the pages where each one surfaced. <strong>Drag the date</strong> to watch the week arrive, and <strong>select any item or link</strong> to see what the graph holds about it.</p>
+
+    <figure class="fig">
+      <div class="fig-head">
+        <span class="t"><b>Fig. 1</b>The week of 1 to 8 December 2026</span>
+        <ul class="legend">
+          <li><i class="lg-event"></i>Event</li><li><i class="lg-thing"></i>Company, place, commodity</li><li><i class="lg-story"></i>News story</li><li><i class="lg-page"></i>Published page</li>
+          <li><i class="lg-line"></i>Weighted link</li><li><i class="lg-thin"></i>Mention</li>
+        </ul>
+      </div>
+      <p class="swipe">Swipe sideways to see the whole figure &rarr;</p>
+      <div class="fig-body scroll-x"><svg id="spec-svg" viewBox="0 0 1120 624" role="img" aria-label="A diagram of events, the companies and places they concern, and the pages that show them"></svg></div>
+      <div class="ctl">
+        <button class="pill" id="spec-play" type="button" aria-pressed="false">&#9654; Replay the week</button>
+        <label for="spec-day">As of</label>
+        <input id="spec-day" type="range" min="1" max="8" step="1" value="8">
+        <output id="spec-out" for="spec-day">8 December 2026</output>
+        <p class="spec-log" id="spec-log" aria-live="polite"></p>
+      </div>
+      <div class="spec-detail" id="spec-detail" aria-live="polite"></div>
+      <figcaption class="fig-foot">Filings and stories as shown on <a href="https://news.corticorp.com/story/2026-12-08-finance-na-39">a story page</a> and <a href="https://finance.corticorp.com/markets/pulse/2026-12-08/equities/open">the Equities morning edition</a> of 8 December 2026. Earthquakes as shown on the copper panel of the <a href="https://finance.corticorp.com/markets/commodities">Commodity Explorer</a> the same day. Companies, places and commodities are always present. Events and stories arrive.</figcaption>
+    </figure>
+    <noscript><p class="intro" style="margin-top:16px">This figure is interactive and needs JavaScript. The sections below explain the same ideas in words and still pictures.</p></noscript>
+  </div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section id="events">
+  <div class="wrap">
+    <p class="eyebrow"><b>03</b>Event-driven</p>
+    <div class="split">
+      <div>
+        <h2>It starts with what happened</h2>
+        <p class="intro">Most data systems begin with a list of companies and hang numbers on them. This one begins with occurrences. Each feed that reports something happening writes one thin record: what kind of thing it was, when, and the source's own key for it.</p>
+        <p class="intro">The source tables stay exactly as they were. The index sits across all of them, which is what lets a trading halt, an insider filing and an earthquake be asked about in one question.</p>
+        <ul class="points">
+          <li><b>One index, many feeds.</b> A new feed joins by writing occurrences. Nothing downstream needs to learn its table.</li>
+          <li><b>Labels are built by code.</b> "M5.0 earthquake" and "8-K Item 8.01" come from the source's own fields. No model writes a label.</li>
+          <li><b>A fault cannot spread.</b> The index is written beside each feed's own write and catches its own errors, so it can never fail the feed.</li>
+        </ul>
+      </div>
+      <figure class="plate"><img src="/img/kg/events.jpg" alt="An open card-index drawer on a dark workbench with one card raised under an amber lamp" loading="lazy" width="1200" height="800"><figcaption>One thin card per thing that happened. Illustration.</figcaption></figure>
+    </div>
+
+    <div class="kinds">
+      <div class="kind"><img src="/img/kg/icons/bell.webp" alt="" width="46" height="46" loading="lazy"><div><h4>Trading halt</h4><span class="src">Nasdaq halt notices</span><p>A halt and its resumption, to the minute, for the instrument and the company it named that day.</p></div></div>
+      <div class="kind"><img src="/img/kg/icons/st-ledger.webp" alt="" width="46" height="46" loading="lazy"><div><h4>8-K item</h4><span class="src">SEC EDGAR</span><p>Each item of a current report is its own event: results, a bankruptcy, a delisting notice, a vote.</p></div></div>
+      <div class="kind"><img src="/img/kg/icons/st-purse.webp" alt="" width="46" height="46" loading="lazy"><div><h4>Insider filing</h4><span class="src">SEC EDGAR, Form 4</span><p>A report of an insider's purchase or sale, tied to the issuer by its SEC number.</p></div></div>
+      <div class="kind"><img src="/img/kg/icons/st-scissors.webp" alt="" width="46" height="46" loading="lazy"><div><h4>Corporate action</h4><span class="src">Corporate action records</span><p>Splits, dividends and similar changes to a share, on the day they take effect.</p></div></div>
+      <div class="kind"><img src="/img/kg/icons/st-rings.webp" alt="" width="46" height="46" loading="lazy"><div><h4>Merger filing</h4><span class="src">SEC EDGAR</span><p>A filing that names a company as the target of a merger.</p></div></div>
+      <div class="kind"><img src="/img/kg/icons/hz-earthquake.webp" alt="" width="46" height="46" loading="lazy"><div><h4>Earthquake</h4><span class="src">US Geological Survey</span><p>A moment in time at a point on the map, with its magnitude.</p></div></div>
+      <div class="kind"><img src="/img/kg/icons/hz-cyclone.webp" alt="" width="46" height="46" loading="lazy"><div><h4>Storm</h4><span class="src">US National Hurricane Center</span><p>A named storm with a beginning, a track of positions, and an end.</p></div></div>
+      <div class="kind"><img src="/img/kg/icons/hz-flood.webp" alt="" width="46" height="46" loading="lazy"><div><h4>Disaster alert</h4><span class="src">GDACS</span><p>A flood, drought, cyclone or volcano alert that stays open until the publisher closes it.</p></div></div>
+    </div>
+    <p class="kinds-note">News stories are the ninth kind of node. They come from an allowlist of newsrooms, are grouped into stories, and are matched to the events above by fixed rules on the company or place a story names and on the dates.</p>
+
+    <div class="fig record">
+      <div class="card">
+        <span class="tag">One event record</span>
+        <h4>M5.0 earthquake</h4>
+        <table>
+          <tr><th>id</th><td>quake:us6000ug9m</td></tr>
+          <tr><th>kind</th><td>quake</td></tr>
+          <tr><th>happened</th><td>2026-12-07 13:12 UTC, to the minute</td></tr>
+          <tr><th>ended</th><td class="none">none: a quake is a moment</td></tr>
+          <tr><th>made public</th><td class="none">not stated by the source</td></tr>
+          <tr><th>first seen</th><td>the source record's own first sight</td></tr>
+          <tr><th>linked to</th><td>Atacama Copper Belt, in-region, 0.60</td></tr>
+        </table>
+      </div>
+      <div class="notes">
+        <div><b>The id is the source's own key.</b><span>The USGS event number, prefixed with the kind. Reading the same feed twice can never create a second event.</span></div>
+        <div><b>A date that was never stated is never guessed.</b><span>Where a source does not say when something became public, the field stays empty, and rules that need it refuse to run.</span></div>
+        <div><b>Links live beside the record, not in it.</b><span>The record says what happened. What it concerns is held as separate links, each with its own evidence, so a link can be withdrawn without touching the event.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLACE ============ -->
+<section id="place">
+  <div class="wrap">
+    <p class="eyebrow"><b>04</b>Spatio-</p>
+    <h2>Where: placed by geometry, and only by geometry</h2>
+    <p class="intro">A physical event is linked to a place by two rules and nothing else. If its coordinates fall inside the bounding box of one of <strong>41 economically important regions</strong>, it is linked as in-region. If they fall within <strong>150 km of one of 35 tracked sites</strong>, such as a shipping chokepoint or a river gauge, it is linked as near-site. Country names and free text are never parsed.</p>
+    <p class="intro">Each region and site carries the commodities it produces or moves. That is how an earthquake in the Atacama reaches the copper page without anyone writing a rule about copper.</p>
+
+    <figure class="fig">
+      <div class="fig-head">
+        <span class="t"><b>Fig. 2</b>Thirty days of earthquakes, placed by the two rules</span>
+        <ul class="legend">
+          <li><i class="lg-box"></i>Region</li><li><i class="lg-site"></i>Site, 150 km radius</li><li><i class="lg-q"></i>Earthquake, M4.5+</li><li><i class="lg-qa"></i>Placed in the graph</li>
+        </ul>
+      </div>
+      <div class="fig-body" id="map-wrap"><svg id="map-svg" role="img" aria-label="World map of tracked regions and sites with a month of earthquakes"></svg><div class="map-tip" id="map-tip"></div></div>
+      <div class="map-chips" id="map-chips"><span class="k">Zoom to a place that caught an earthquake</span></div>
+      <div class="ledger" id="map-ledger"></div>
+      <figcaption class="fig-foot" id="map-cap">Earthquakes of magnitude 4.5 and above from the public USGS feed, run through the graph's two placement rules. Placement is a fact about location. On its own it is never presented as the cause of a price move.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ TIME ============ -->
+<section id="time">
+  <div class="wrap">
+    <p class="eyebrow"><b>05</b>-temporal</p>
+    <div class="split flip">
+      <div>
+        <h2>When: three dates, not one</h2>
+        <p class="intro">A single timestamp cannot answer the question that matters most in markets and in news: <strong>what was knowable, and when?</strong> Every event therefore carries the date it happened, the date it became public, and the time our source first carried it.</p>
+        <p class="intro">The third date is the source record's own first sight. It is never the time the index row was written, so a record loaded months late still answers honestly when the graph is read as of an earlier day.</p>
+      </div>
+      <figure class="plate"><img src="/img/kg/spacetime.jpg" alt="A brass marine chronometer and a pair of dividers on a gridded chart under an amber lamp" loading="lazy" width="1200" height="800"><figcaption>Position and time, kept together. Illustration.</figcaption></figure>
+    </div>
+
+    <figure class="fig" style="margin-top:40px">
+      <div class="fig-head"><span class="t"><b>Fig. 3</b>One filing, three dates: Amazon's 8-K, Item 8.01</span>
+        <ul class="legend"><li><i class="lg-qa"></i>Happened</li><li><i class="lg-thing" style="background:#8fd3ce"></i>Made public</li><li><i class="lg-thing" style="background:#dfe8ec"></i>First seen</li></ul></div>
+      <p class="swipe">Swipe sideways to see the whole figure &rarr;</p>
+      <div class="fig-body scroll-x"><svg id="time-svg" viewBox="0 0 920 270" role="img" aria-label="A timeline showing the day an event happened, the day it was made public and the day it was first seen"></svg></div>
+      <div class="ctl">
+        <label for="time-day">Read the graph as of</label>
+        <input id="time-day" type="range" min="0" max="8" step="1" value="2">
+        <output id="time-out" for="time-day"></output>
+        <p class="time-say" id="time-say" aria-live="polite"></p>
+      </div>
+      <figcaption class="fig-foot">The event date (1 December) and the filing date (4 December) are as shown on the live story page. The first-seen mark is drawn on the filing day for illustration.</figcaption>
+    </figure>
+
+    <div class="shapes">
+      <div class="shape"><svg viewBox="0 0 260 44" aria-hidden="true"><path d="M8 26H252" stroke="#344c58" stroke-width="1.5"/><circle cx="96" cy="26" r="6" fill="#d8a75b"/><circle cx="96" cy="26" r="11" fill="none" stroke="rgba(216,167,91,.35)" stroke-width="2"/></svg>
+        <h4>A moment</h4><p>An earthquake or a trading halt is an instant, kept to the minute the source prints.</p></div>
+      <div class="shape"><svg viewBox="0 0 260 44" aria-hidden="true"><path d="M8 26H252" stroke="#344c58" stroke-width="1.5"/><rect x="78" y="17" width="40" height="18" rx="3" fill="rgba(216,167,91,.25)" stroke="#d8a75b" stroke-width="1.5"/></svg>
+        <h4>A day</h4><p>A filing is dated by day. When a rule compares it with a story, the whole day counts.</p></div>
+      <div class="shape"><svg viewBox="0 0 260 44" aria-hidden="true"><path d="M8 26H252" stroke="#344c58" stroke-width="1.5"/><path d="M70 26H196" stroke="#d8a75b" stroke-width="7" stroke-linecap="round"/><path d="M196 26H244" stroke="#d8a75b" stroke-width="7" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
+        <h4>A span, sometimes still open</h4><p>A storm or an alert has a start and an end. Until the publisher closes it, it stays open and counts as active.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVIDENCE ============ -->
+<section id="evidence">
+  <div class="wrap">
+    <p class="eyebrow"><b>06</b>Evidence-weighted relationships</p>
+    <div class="split">
+      <div>
+        <h2>How a link earns its weight</h2>
+        <p class="intro">No link in the graph is a bare assertion. Each one is supported by rows of evidence, and each row names its kind: an exact identifier, a geometric test, a rule that matched a story to a record.</p>
+        <p class="intro">A kind has a fixed strength, set by how the rule behind it works. Kinds that are really the same fact seen twice share a group, and only the strongest of a group counts. Groups that are independent of each other combine.</p>
+        <div class="formula">
+          <p class="f">weight = 1 &minus; <i>the product, over independent groups, of</i> (1 &minus; <i>the strongest live strength in the group</i>)</p>
+          <p>The weight is never stored as a judgement. It is recomputed from the evidence rows, and the figure kept on the link is only a cache of this rule.</p>
+        </div>
+      </div>
+      <figure class="plate"><img src="/img/kg/evidence.jpg" alt="A brass assay balance in a glass case with graded weights in front of it" loading="lazy" width="1200" height="800"><figcaption>Fixed weights, one balance. Illustration.</figcaption></figure>
+    </div>
+
+    <figure class="fig" style="margin-top:40px">
+      <div class="fig-head"><span class="t"><b>Fig. 4</b>The weighing bench: put evidence on a link</span>
+        <ul class="legend"><li><i class="lg-line"></i>Counts toward the weight</li><li><i class="lg-line" style="border-top:1.5px dashed #d9796f;width:14px;transform:rotate(90deg)"></i>Read floor, 0.30</li></ul></div>
+      <div class="bench">
+        <div class="bench-left">
+          <div class="presets" id="bench-presets"><span class="k">Start from a real kind of link</span></div>
+          <div id="bench-list"></div>
+        </div>
+        <div class="bench-right">
+          <div><span class="k">The link</span><svg id="bench-thread" viewBox="0 0 360 84" aria-hidden="true"></svg></div>
+          <div><span class="k">Weight</span><div class="weight"><span class="n" id="bench-n">0.00</span><span class="st" id="bench-st">No evidence</span></div></div>
+          <div><span class="k">Strongest of each group</span><div class="groups" id="bench-groups"></div></div>
+          <div><span class="k">The working</span><div class="working" id="bench-work"></div></div>
+          <p class="bench-say" id="bench-say" aria-live="polite"></p>
+        </div>
+      </div>
+      <figcaption class="fig-foot">The kinds, groups and strengths are the ones the products run on. Today each kind of link draws on a single group. The rule is general, so the bench also lets you combine groups to see what a second, independent kind of evidence would do.</figcaption>
+    </figure>
+
+    <div class="laws">
+      <div class="law"><h4>Repeats never add</h4><p>Five sightings of the same fact are as good as one. Only independent evidence raises a weight.</p></div>
+      <div class="law"><h4>Withdrawal, not deletion</h4><p>When a rule is tightened, the rows it no longer accepts are withdrawn. The link weakens and the history stays.</p></div>
+      <div class="law"><h4>Time alone changes nothing</h4><p>No row decays with age. A weight moves only when evidence is added or withdrawn.</p></div>
+      <div class="law"><h4>A floor on what is shown</h4><p>A link under 0.30 is kept but never read. Two stories naming the same pair reach the floor. One does not.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT IS BUILT ============ -->
+<section id="build">
+  <div class="wrap">
+    <p class="eyebrow"><b>07</b>Dynamic</p>
+    <h2>How it is built, and how it keeps moving</h2>
+    <p class="intro">The graph is not a separate product and not a graph database. It is five small tables inside the database the two sites already run on, written at the moment each feed records something and read by the pages and the writing desks.</p>
+
+    <div class="fig">
+      <div class="fig-head"><span class="t"><b>Fig. 5</b>From a feed to a sentence on a page</span></div>
+      <div class="pipe">
+        <div class="stage"><span class="no">STEP 1</span><h4>A feed records it</h4><p>Eight public feeds and an allowlist of newsrooms, each on its own schedule.</p>
+          <ul><li>SEC EDGAR</li><li>Nasdaq</li><li>USGS</li><li>NHC</li><li>GDACS</li><li>Newsrooms</li></ul></div>
+        <div class="stage"><span class="no">STEP 2</span><h4>The index notes an event</h4><p>One thin record with its kind, its label and its three dates. The feed's own table is untouched.</p>
+          <ul><li class="code">occurrences</li></ul></div>
+        <div class="stage"><span class="no">STEP 3</span><h4>Fixed rules make links</h4><p>An exact identifier, a ticker as it stood on that date, a box, a radius, a time window. Code decides, never a model.</p>
+          <ul><li class="code">occurrence_entities</li><li class="code">occurrence_events</li><li class="code">entity_relations</li></ul></div>
+        <div class="stage"><span class="no">STEP 4</span><h4>Evidence is weighed</h4><p>Each rule that held writes one evidence row. The weight is computed and cached on the link.</p>
+          <ul><li class="code">edge_evidence</li></ul></div>
+        <div class="stage"><span class="no">STEP 5</span><h4>Pages and desks read it</h4><p>Only links above the floor. A writing desk is handed the fact, its source and its date in words, never a score.</p>
+          <ul><li>Story pages</li><li>Company pages</li><li>Commodity Explorer</li><li>Market editions</li></ul></div>
+      </div>
+    </div>
+
+    <div class="stages" aria-label="How the graph was built">
+      <div><time datetime="2026-11-30">30 Nov 2026</time><b>Design review</b><span>A graph database, embeddings and a table migration are all turned down in favour of a thin index.</span></div>
+      <div><time datetime="2026-12-01">1 Dec</time><b>Company events</b><span>Halts, 8-K items, insider filings, corporate actions and merger filings join the index.</span></div>
+      <div><time datetime="2026-12-05">5 Dec</time><b>Evidence, places, stories</b><span>Every link gets its evidence rows and a computed weight. Earthquakes, storms and alerts are placed. Stories are matched to records.</span></div>
+      <div><time datetime="2026-12-06">6 Dec</time><b>Relations</b><span>Companies, places and commodities that share stories are linked to each other, weighed by how many stories.</span></div>
+      <div><time datetime="2026-12-08">8 Dec</time><b>Into the content</b><span>Market editions cite the filings behind a move. Story and company pages show the records.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IN THE PRODUCTS ============ -->
+<section id="in-use">
+  <div class="wrap">
+    <p class="eyebrow"><b>08</b>In the products</p>
+    <h2>Where you can see it today</h2>
+    <p class="intro">A data layer is only worth describing if it changes what a reader sees. These are unretouched captures from the live sites on 8 December 2026, each with the path through the graph that produced it.</p>
+
+    <div class="shots">
+      <div class="col">
+        <article class="shot">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><span>finance.corticorp.com/markets/commodities</span></div><img src="/img/kg/shot-explorer.jpg" alt="The copper panel of the Commodity Explorer listing two earthquakes in the Atacama Copper Belt under Physical events, last 14 days" loading="lazy" width="1340" height="1364"></div>
+          <div class="cap"><span class="k">Corticorp Finance &middot; Commodity Explorer</span><h3>The copper page knows about two earthquakes</h3>
+            <p>Nobody wrote a rule about copper and Chile. Two earthquakes fell inside the box of a region whose own list carries copper, so the copper panel lists them, with the honest note that location is not a cause.</p>
+            <p class="path"><b>M5.0 earthquake</b> &rarr; in-region &rarr; <u>Atacama Copper Belt</u> &rarr; carries &rarr; <u>copper</u></p>
+            <a class="go" href="https://finance.corticorp.com/markets/commodities">Open the Commodity Explorer &rarr;</a></div>
+        </article>
+          <aside class="also"><span class="k">Also reading the graph</span>
+          <div><b>Company and commodity cards</b><p>A card opened anywhere on the sites shows the entity's recent events as a timeline, and the companies or places it is mentioned with.</p></div>
+          <div><b>Supply Lines</b><p>The supply chain diagram marks a physical event that is still going on along the path it draws.</p></div>
+          <div><b>Records behind a story</b><p>When fixed rules match a story to a record by company or place and by date, the story page lists the record.</p></div>
+        </aside>
+      </div>
+      <div class="col">
+        <article class="shot">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><span>finance.corticorp.com/markets/pulse/2026-12-08/equities/open</span></div><img src="/img/kg/shot-edition.jpg" alt="An Equities morning edition saying Tesla's 8-K filing is the only stated cause of its fall, with a Filings cited block naming the two filings" loading="lazy" width="1536" height="902"></div>
+          <div class="cap"><span class="k">Corticorp Finance &middot; Market Pulse</span><h3>A market edition cites the filing behind a move</h3>
+            <p>The Equities desk wrote that Tesla's 8-K was the only stated cause of its fall. Under the section, the edition names the filings it relied on, by date and item, read from the graph.</p>
+            <p class="path"><b>8-K Item 8.01</b> &rarr; issuer, by SEC number &rarr; <u>Tesla</u> &rarr; Filings cited</p>
+            <a class="go" href="https://finance.corticorp.com/markets/pulse/2026-12-08/equities/open">Read the edition &rarr;</a></div>
+        </article>
+          <article class="shot">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><span>news.corticorp.com/story/2026-12-08-finance-na-39</span></div><img src="/img/kg/shot-story.jpg" alt="A news story page listing the company's closing price, its recent SEC records and other stories about it" loading="lazy" width="1536" height="868"></div>
+          <div class="cap"><span class="k">Corticorp News &middot; Story page</span><h3>A news story shows the company's own record</h3>
+            <p>A story about Amazon's delivery robots carries the company's latest filing, its insider filings and the other stories that name it, because the story and the records meet at the same company.</p>
+            <p class="path"><b>Story</b> &rarr; ticker tag &rarr; <u>Amazon</u> &larr; issuer &larr; <b>8-K Item 8.01</b></p>
+            <a class="go" href="https://news.corticorp.com/story/2026-12-08-finance-na-39">Open the story &rarr;</a></div>
+        </article>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFUSALS ============ -->
+<section id="limits">
+  <div class="wrap">
+    <p class="eyebrow"><b>09</b>The discipline</p>
+    <h2>What the graph refuses to do</h2>
+    <p class="intro">Most of what makes the graph trustworthy is a list of things it will not do. These are rules written into the code, and most of them are held by a test.</p>
+    <div class="refuse">
+      <div class="nope"><span class="x">&times;</span><h3>Take a model's word for a weight</h3><p>A strength is a constant fixed by how a rule works. A language model's own confidence number is never a strength and never evidence.</p></div>
+      <div class="nope"><span class="x">&times;</span><h3>Store a relation a model inferred</h3><p>Links come from identifiers, geometry, dates and counts of stories. A relation a model read into a text is not stored at all.</p></div>
+      <div class="nope"><span class="x">&times;</span><h3>Hang an old event on a new company</h3><p>A ticker is matched to the company it named on the event's date. A reassigned ticker never moves history to its new owner.</p></div>
+      <div class="nope"><span class="x">&times;</span><h3>Guess a date nobody stated</h3><p>If a source does not say when something became public, the field stays empty and the rules that need it stand down.</p></div>
+      <div class="nope"><span class="x">&times;</span><h3>Call a place a cause</h3><p>An event placed near a mine or a strait is shown as placed by location alone. The page says in plain words that it is not a stated cause of any price move.</p></div>
+      <div class="nope"><span class="x">&times;</span><h3>Erase its own history</h3><p>Evidence that no longer holds is withdrawn and dated. The link drops out of every read, and nothing is deleted.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <div class="wrap">
+    <p class="eyebrow">See it working</p>
+    <h2>The graph is live under both products</h2>
+    <p>Corticorp News and Corticorp Finance are written and operated by a coordinated organization of AI agents with one human decision point. The graph is the memory they share.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://finance.corticorp.com" target="_blank" rel="noopener">Open Corticorp Finance</a>
+      <a class="btn" href="https://news.corticorp.com" target="_blank" rel="noopener">Open Corticorp News</a>
+      <a class="btn" href="/team.html">Meet the team that built it</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="year">2026</span> CortiCorp, LLC &middot; Clearwater, FL</div>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/team.html">The team</a>
+      <a href="/updates/">Updates</a>
+      <a href="/journal.html">Highlights</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/js/nav.js" defer></script>
+<script src="/js/share.js" defer></script>
+<script src="/js/kg-data.js" defer></script>
+<script src="/js/kg.js" defer></script>
+</body>
+</html>
