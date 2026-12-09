@@ -1,0 +1,17 @@
+# corticorp.com is published by GitHub Pages from the master branch, and Pages builds the site
+# with Jekyll. This list keeps the files that are in the repository but are not part of the site
+# out of the published copy, so a request for one of them answers "not found".
+# Keep it in step with .dockerignore and the @unpublished rule in the Caddyfile.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - Caddyfile
+  - Dockerfile
+  - railway.toml
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - scripts
+  - src
+  - dist
+  - node_modules

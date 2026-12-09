@@ -17,3 +17,4 @@ Dockerfile
 .dockerignore
 railway.toml
 projects/registry.json
+_config.yml

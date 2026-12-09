@@ -46,6 +46,10 @@ relative to the corticorp root via `pathFromCortiCorp`.
 - Registry is the source of truth for what appears on the site; don't hand-edit the
   generated `registry.json` — change the scanner or source metadata and re-scan.
 - Keep `dist/` out of commits (gitignored); build is reproducible from `src/`.
+- corticorp.com is served by GitHub Pages from `master` (the DNS never moved to the Railway container).
+  Files that are not part of the site are kept off it by the `exclude` list in `_config.yml`; the
+  Railway container has the same list in `.dockerignore` and the Caddyfile's `@unpublished` rule.
+  A new file or folder that is not site content goes in all three.
 
 ## Brand: type, wordmark and tab icons
 Every page links `/css/brand.css` after its own inline `<style>`: Geist for text, Geist Mono for

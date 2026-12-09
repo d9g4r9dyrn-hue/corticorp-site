@@ -17,6 +17,12 @@
 	}
 	redir @other_host https://{$CANONICAL_HOST:corticorp.com}{uri} 301
 
+	# Files that are in the repository but are not part of the site. .dockerignore keeps them out of
+	# the container; this answers "not found" for them even if one gets in. Keep the list in step
+	# with .dockerignore and _config.yml.
+	@unpublished path /CLAUDE.md /README.md /Caddyfile /Dockerfile /railway.toml /_config.yml /CNAME /package.json /package-lock.json /tsconfig.json /.git /.git/* /.gitignore /.dockerignore /.claude /.claude/* /scripts /scripts/* /src /src/* /dist /dist/* /node_modules /node_modules/*
+	respond @unpublished "404 Not Found" 404
+
 	# As on Pages: /journal serves journal.html, and a folder without its
 	# trailing slash is redirected to it by file_server.
 	try_files {path} {path}.html
